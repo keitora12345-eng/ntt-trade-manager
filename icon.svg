@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NTTトレード管理">
+  <rect width="512" height="512" rx="96" fill="#f8fafc"/>
+  <rect x="76" y="98" width="360" height="316" rx="34" fill="#ffffff" stroke="#c5d0de" stroke-width="14"/>
+  <path d="M124 178h264M124 250h264M124 322h168" fill="none" stroke="#d9e1ec" stroke-width="22" stroke-linecap="round"/>
+  <path d="M306 334l36-48 34 30 44-70" fill="none" stroke="#2563eb" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="342" cy="286" r="13" fill="#2563eb"/>
+  <circle cx="376" cy="316" r="13" fill="#2563eb"/>
+  <circle cx="420" cy="246" r="13" fill="#2563eb"/>
+</svg>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NTTトレード" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>NTTトレード管理</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">NTT Trade Log</p>
+          <h1>NTTトレード管理</h1>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="トータル情報">
+        <article class="summary-card">
+          <span class="summary-label">合計株数</span>
+          <strong id="totalShares">0株</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">合計利益損益</span>
+          <strong id="totalProfitLoss">¥0</strong>
+        </article>
+      </section>
+
+      <section class="form-panel" aria-labelledby="newRecordTitle">
+        <div class="section-heading">
+          <h2 id="newRecordTitle">新規レコード追加</h2>
+        </div>
+
+        <form id="recordForm" class="record-form">
+          <label>
+            日付
+            <input id="dateInput" name="date" type="date" required />
+          </label>
+
+          <label>
+            売買
+            <select id="sideInput" name="side">
+              <option value="買い">買い</option>
+              <option value="売り">売り</option>
+            </select>
+          </label>
+
+          <label>
+            株数
+            <input id="sharesInput" name="shares" type="number" inputmode="numeric" min="1" step="1" placeholder="100" required />
+          </label>
+
+          <label>
+            価格
+            <input id="priceInput" name="price" type="number" inputmode="decimal" min="0" step="0.1" placeholder="180.5" required />
+          </label>
+
+          <label>
+            確定金額
+            <input id="amountInput" name="confirmedAmount" type="number" inputmode="numeric" step="1" placeholder="1200 / -800" />
+          </label>
+
+          <label>
+            状況
+            <select id="statusInput" name="status">
+              <option value="未定">未定</option>
+              <option value="確定">確定</option>
+              <option value="削除">削除</option>
+            </select>
+          </label>
+
+          <label class="memo-field">
+            メモ
+            <input id="memoInput" name="memo" type="text" placeholder="任意メモ" />
+          </label>
+
+          <button class="primary-button" type="submit">追加</button>
+        </form>
+      </section>
+
+      <section class="table-panel" aria-labelledby="recordListTitle">
+        <div class="section-heading list-heading">
+          <h2 id="recordListTitle">レコード一覧</h2>
+          <span id="recordCount" class="record-count">0件</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日付</th>
+                <th>売買</th>
+                <th>株数</th>
+                <th>価格</th>
+                <th>確定金額</th>
+                <th>状況</th>
+                <th>メモ</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+
+        <p id="emptyState" class="empty-state">まだレコードがありません。</p>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
